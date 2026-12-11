@@ -1,0 +1,23 @@
+name: offline-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: 核心逻辑验证
+        run: npm run verify:core
+      - name: 依赖白名单与源码网络调用检查
+        run: npm run check:offline
+      - name: 类型检查与构建
+        run: npm run build
+      - name: 构建产物再检查
+        run: npm run check:offline
